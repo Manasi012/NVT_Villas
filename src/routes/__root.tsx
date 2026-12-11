@@ -52,6 +52,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
@@ -77,56 +78,75 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The O.G. by Habulus — Electronic City Phase 1, Bengaluru" },
+      {
+        title:
+          "NVT Under the Open Sky | Premium 4 BHK Triplex Villas at Budigere Cross, Near Whitefield, Bengaluru",
+      },
       {
         name: "description",
         content:
-          "The O.G. by Habulus — luxury 2 & 3 BHK residences in Electronic City Phase 1, Bengaluru. 10 acres, 5 towers, 42,000 sq ft clubhouse. EOI now open.",
+          "Live Beyond Four Walls. Live Under the Open Sky. Experience thoughtfully designed 4 BHK luxury triplex villas at Budigere Cross, near Whitefield, Bengaluru. Starting at ₹5.7 Cr*.",
       },
-      { name: "author", content: "Habulus" },
-      { property: "og:title", content: "The O.G. by Habulus — Electronic City Phase 1, Bengaluru" },
+      {
+        name: "keywords",
+        content:
+          "NVT Under the Open Sky, NVT Quality Lifestyle, 4 BHK Triplex Villas, Budigere Cross, Whitefield Bengaluru, Luxury Villas in East Bengaluru",
+      },
+      { name: "author", content: "NVT Quality Lifestyle" },
+      {
+        property: "og:title",
+        content: "NVT Under the Open Sky — Premium 4 BHK Triplex Villas, Budigere Cross, Near Whitefield",
+      },
       {
         property: "og:description",
         content:
-          "The O.G. by Habulus — luxury 2 & 3 BHK residences in Electronic City Phase 1, Bengaluru. 10 acres, 5 towers, 42,000 sq ft clubhouse. EOI now open.",
+          "Live Beyond Four Walls. Live Under the Open Sky. 74 exclusive 4 BHK triplex villas across 6.5 acres at Budigere Cross, near Whitefield, Bengaluru. Starting at ₹5.7 Cr*.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/nvt/hero-1.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "The O.G. by Habulus — Electronic City Phase 1, Bengaluru" },
-      { name: "twitter:description", content: "The O.G. by Habulus — luxury 2 & 3 BHK residences in Electronic City Phase 1, Bengaluru. 10 acres, 5 towers, 42,000 sq ft clubhouse. EOI now open." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/69e3c384-656e-47ff-a00e-4b92e6c2bbc1/id-preview-880a1e2e--b9c661ed-1d05-48b8-8077-481613503c5f.lovable.app-1783429926781.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/69e3c384-656e-47ff-a00e-4b92e6c2bbc1/id-preview-880a1e2e--b9c661ed-1d05-48b8-8077-481613503c5f.lovable.app-1783429926781.png" },
+      {
+        name: "twitter:title",
+        content: "NVT Under the Open Sky — Premium 4 BHK Triplex Villas, Budigere Cross",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Live Beyond Four Walls. Live Under the Open Sky. Experience thoughtfully designed 4 BHK luxury triplex villas at Budigere Cross, near Whitefield, Bengaluru.",
+      },
+      { name: "twitter:image", content: "/nvt/hero-1.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/nvt-favicon.png", type: "image/png" },
+      { rel: "shortcut icon", href: "/nvt-favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/nvt-favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap",
-      },
-    ],
-    scripts: [
-      {
-        children:
-          "window.dataLayer = window.dataLayer || [];" +
-          "function gtag(){dataLayer.push(arguments);}" +
-          "gtag('js', new Date());" +
-          "gtag('config', 'AW-18179432783');" +
-          "(function(){var s=document.createElement('script');s.async=true;" +
-          "s.src='https://www.googletagmanager.com/gtag/js?id=AW-18179432783';" +
-          "document.head.appendChild(s);})();",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap",
       },
     ],
   }),
-  shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
+  notFoundComponent: NotFoundComponent,
 });
 
-function RootShell({ children }: { children: ReactNode }) {
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RootDocument>
+        <Outlet />
+      </RootDocument>
+    </QueryClientProvider>
+  );
+}
+
+function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -137,16 +157,5 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
   );
 }

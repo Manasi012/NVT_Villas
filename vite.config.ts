@@ -7,9 +7,21 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Keep self-hosted production builds on Node and prevent the unrelated legacy
+  // root index.html from being auto-detected as Nitro's catch-all renderer.
+  nitro: {
+    preset: process.env.NITRO_PRESET || (process.env.VERCEL ? "vercel" : "node-server"),
+    renderer: false,
+  } as any,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
-    server: { entry: "server" },
+    server: { entry: "index.mjs" },
+  },
+  vite: {
+    build: {
+      outDir: ".output",
+    },
   },
 });
+

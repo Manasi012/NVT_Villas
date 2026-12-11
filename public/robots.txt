@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qualitylifestyle.in/nvt-under-the-open-sky/sitemap.xml

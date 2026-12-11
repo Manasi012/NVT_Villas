@@ -1,0 +1,10 @@
+.vercel
+.env*
+node_modules/
+output/
+backup-server/
+.output/
+.wrangler/
+tmp/
+outputs/
+.DS_Store
